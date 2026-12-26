@@ -1,0 +1,109 @@
+========================================================================
+CARA MUDAH MENCARI & MENGHAPUS APLIKASI IKLAN / SPAM DI HP ANDROID
+(TANPA KOMPUTER / LAPTOP DAN TANPA ROOT)
+========================================================================
+
+Apakah HP Anda tiba-tiba sering muncul iklan layar penuh sendiri,
+padahal Anda tidak sedang membuka aplikasi apa pun? Itu biasanya
+disebabkan oleh aplikasi nakal (sering tersembunyi atau menyamar
+sebagai aplikasi pembersih/senter/penghemat baterai).
+
+Tenang, Anda bisa menghapusnya sendiri dari HP tanpa perlu ke tukang
+servis, tanpa komputer, dan tanpa root. Ikuti langkah pelan-pelan
+di bawah ini:
+
+------------------------------------------------------------------------
+BAGIAN 1: CARA MENEMUKAN APLIKASI PENYEBAB IKLAN
+------------------------------------------------------------------------
+
+CARA A: TANGKAP LANGSUNG SAAT IKLAN MUNCUL (PALING AMPUH)
+1. Saat iklan tiba-tiba muncul di layar, JANGAN langsung ditutup.
+2. Tekan tombol "Aplikasi Terbaru / Recent Apps" di HP Anda
+   (biasanya tombol kotak di bagian bawah layar, atau geser layar dari
+   bawah ke atas lalu tahan sebentar).
+3. Lihat bagian atas kotak iklan tersebut — biasanya akan terlihat nama
+   dan gambar (ikon) aplikasi yang memunculkan iklan itu.
+4. Catat nama aplikasi tersebut, lalu hapus mengikuti Bagian 2 di bawah.
+
+CARA B: CARI APLIKASI YANG ANEH ATAU TERSEMBUNYI DI PENGATURAN
+1. Buka menu "Pengaturan" (Setelan / Settings) di HP Anda (ikon roda gigi).
+2. Pilih menu "Aplikasi" (atau "Manajemen Aplikasi" / "Apps").
+3. Pilih "Lihat semua aplikasi".
+4. Gulir perlahan dari atas sampai paling bawah. Curigai aplikasi jika:
+   - Namanya KOSONG (hanya ruang putih) atau gambarnya tidak jelas/polos.
+   - Namanya terdengar seperti pembersih HP, seperti "Cleaner",
+     "Booster", "Penghemat Baterai", "Senter", "Pembaruan Sistem",
+     atau aplikasi yang Anda merasa tidak pernah menginstalnya.
+   - Biasanya aplikasi tersembunyi sering berada di urutan paling atas
+     atau paling bawah daftar.
+
+CARA C: CEK APLIKASI YANG BOLEH MUNCUL DI ATAS LAYAR LAIN
+Iklan pop-up bisa muncul tiba-tiba karena aplikasi itu diberi izin
+untuk "menumpuk" di atas layar aplikasi lain.
+1. Buka "Pengaturan" (Setelan).
+2. Ketuk ikon kaca pembesar (Pencarian) di bagian atas Pengaturan.
+3. Ketik: "Tampilkan di atas aplikasi lain"
+   (atau dalam bahasa Inggris: "Display over other apps").
+4. Buka menu tersebut dan lihat daftar aplikasi yang statusnya "Diizinkan".
+5. Jika ada aplikasi yang mencurigakan atau tidak Anda kenal, itulah
+   tersangkanya.
+
+------------------------------------------------------------------------
+BAGIAN 2: CARA MENGHAPUS APLIKASI NAKAL SAMPAI BERSIH
+------------------------------------------------------------------------
+
+LANGKAH 1: HENTIKAN IKLANNYA DULU AGAR TIDAK MENGGANGGU
+1. Buka Pengaturan -> Aplikasi -> Cari dan ketuk aplikasi yang dicurigai.
+2. Ketuk "Paksa Berhenti" (Force Stop) agar aplikasinya berhenti berjalan.
+3. Jika ada menu "Tampilkan di atas aplikasi lain", masuk ke sana lalu
+   MATIKAN sakelarnya.
+
+LANGKAH 2: HAPUS APLIKASI (UNINSTALL)
+1. Masih di halaman info aplikasi tersebut, ketuk tombol "Hapus instalan"
+   atau "Uninstall", lalu pilih "OK".
+2. Selesai!
+
+------------------------------------------------------------------------
+BAGAIMANA JIKA TOMBOL "HAPUS / UNINSTALL" TIDAK BISA DIKLIK (ABU-ABU)?
+------------------------------------------------------------------------
+Beberapa aplikasi iklan mengunci dirinya sebagai "Admin Perangkat"
+supaya tidak bisa dihapus. Jangan panik, cara membukanya sangat mudah:
+
+1. Buka "Pengaturan" (Setelan).
+2. Ketuk kolom Pencarian di atas, lalu ketik: "Aplikasi admin perangkat"
+   (atau "Admin perangkat" / "Device admin apps").
+3. Buka menu tersebut. Anda akan melihat daftar aplikasi yang aktif.
+4. Cari nama aplikasi iklan yang mencurigakan, lalu ketuk.
+5. Pilih "Nonaktifkan aplikasi admin perangkat ini" (Deactivate).
+6. Sekarang kembali ke Pengaturan -> Aplikasi -> pilih aplikasi tadi.
+7. Tombol "Hapus / Uninstall" sekarang sudah bisa diklik!
+
+------------------------------------------------------------------------
+BAGAIMANA JIKA IKLAN TERUS MUNCUL CEPAT SEKALI SAMPAI SUSAH MENYENTUH LAYAR?
+------------------------------------------------------------------------
+Gunakan fitur bawaan HP bernama "Safe Mode" (Mode Aman). Di mode ini,
+semua aplikasi iklan otomatis dimatikan sementara sehingga Anda bisa
+menghapusnya dengan tenang:
+
+1. Tekan dan TAHAN tombol Power (tombol nyalakan HP) sampai muncul
+   pilihan "Matikan daya" (Power off) / "Mulai ulang" (Restart).
+2. Sentuh dan TAHAN tulisan "Matikan daya" di layar selama 2-3 detik
+   (jangan dilepas dulu) sampai muncul tulisan "Mode Aman" (Safe Mode).
+3. Ketuk "OK". HP akan restart dan masuk ke Mode Aman (biasanya ada
+   tulisan "Mode Aman" di pojok kiri bawah layar).
+4. Setelah menyala, buka Pengaturan -> Aplikasi -> cari aplikasi iklan
+   tadi -> ketuk "Hapus / Uninstall".
+5. Setelah terhapus, restart HP Anda seperti biasa untuk keluar dari
+   Mode Aman.
+
+------------------------------------------------------------------------
+TIPS TAMBAHAN AGAR IKLAN TIDAK DATANG LAGI
+------------------------------------------------------------------------
+- Hindari mengunduh aplikasi dari luar Google Play Store (misalnya dari
+  link iklan di browser, WhatsApp, atau situs tidak dikenal).
+- Jika Anda menggunakan aplikasi "AdGuardia Detector":
+  1. Buka tab "Permissions" -> aktifkan "Usage Access" agar aplikasi
+     bisa melacak siapa yang memunculkan iklan secara otomatis.
+  2. Buka tab "Threat Scan" -> lihat aplikasi berisiko tinggi (merah)
+     atau tersembunyi -> ketuk "Uninstall" untuk langsung menghapusnya.
+========================================================================
