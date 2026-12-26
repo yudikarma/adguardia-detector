@@ -1,0 +1,91 @@
+========================================================================
+HOW TO FIND AND REMOVE SPAM / ADWARE APPS ON ANDROID (NO PC, NO ROOT)
+========================================================================
+
+If your Android phone is showing random full-screen pop-up ads, browser
+redirects, or suspicious notifications, an installed app (often hidden
+or disguised) is usually responsible. Follow these manual steps to find
+and remove it without needing a PC or root access.
+
+------------------------------------------------------------------------
+PART 1: HOW TO FIND THE DANGEROUS / ADWARE APP
+------------------------------------------------------------------------
+
+1. CATCH IT RIGHT WHEN AN AD POPS UP
+   - As soon as a full-screen ad appears, DO NOT close it right away.
+   - Tap the "Recent Apps" button (square icon or swipe up and hold).
+   - Look at the top of the ad card in the Recent Apps view to see the
+     real app icon and name running behind the ad.
+   - Alternatively, open Google Play Store -> Profile icon ->
+     "Manage apps & device" -> "Manage" -> Tap "Recently updated"
+     or check apps you do not remember installing.
+
+2. CHECK FOR HIDDEN OR DISGUISED APPS IN SETTINGS
+   - Open Android "Settings" -> "Apps" (or "Apps & notifications") ->
+     "See all apps".
+   - Scroll through the entire list carefully. Look for:
+     * Apps with NO name (blank space) or a generic/transparent icon.
+     * Apps with names like "System Update", "Cleaner", "Phone Booster",
+       "Battery Saver", "Flashlight", or "QR Scanner" that you did not
+       intentionally install.
+     * Apps at the very top or very bottom of the alphabetical list.
+
+3. CHECK "DISPLAY OVER OTHER APPS" (OVERLAY PERMISSION)
+   - Adware needs overlay permission to draw ads on top of your screen.
+   - Go to: Settings -> Apps -> Special app access ->
+     "Display over other apps" (or search "Display over other apps" in
+     Settings).
+   - Review every app set to "Allowed". Any suspicious or unknown app
+     here is a top suspect.
+
+4. CHECK DEVICE ADMINISTRATORS (STUBBORN ADWARE)
+   - Some adware tricks you into granting Device Admin access so the
+     "Uninstall" button becomes greyed out.
+   - Go to: Settings -> Security & privacy (or Biometrics and security)
+     -> More security settings -> "Device admin apps" (search "Device
+     admin" in Settings if you don't see it).
+   - Look for any unfamiliar or non-work app that is switched ON.
+
+------------------------------------------------------------------------
+PART 2: HOW TO REMOVE / UNINSTALL THE APP MANUALLY
+------------------------------------------------------------------------
+
+STEP 1: BLOCK ITS POP-UPS FIRST (IF IT INTERRUPTS YOU)
+   - Go to: Settings -> Apps -> [Suspicious App] ->
+     "Display over other apps" -> Turn OFF.
+   - Also tap "Force stop" on the App Info page so it stops running.
+
+STEP 2: DISABLE DEVICE ADMIN (ONLY IF UNINSTALL IS GREYED OUT)
+   - If the "Uninstall" button is disabled/greyed out:
+     1. Open Settings -> Search for "Device admin apps".
+     2. Find the suspicious app and tap it.
+     3. Tap "Deactivate this device admin app".
+     4. Return to Settings -> Apps -> [Suspicious App].
+     5. The "Uninstall" button will now be active.
+
+STEP 3: UNINSTALL THE APP
+   - Open Settings -> Apps -> [Suspicious App] -> Tap "Uninstall" -> OK.
+   - (Optional) Before tapping Uninstall, you can tap "Storage & cache"
+     -> "Clear storage / Clear data" to wipe its local files.
+
+STEP 4: USE SAFE MODE (IF POP-UPS BLOCK YOU FROM USING SETTINGS)
+   - If the adware keeps popping up so fast you cannot tap Settings:
+     1. Press and hold your phone's Power button until the power menu
+        appears.
+     2. Press and HOLD "Power off" (or "Restart") on the screen until
+        you see "Reboot to safe mode".
+     3. Tap "OK". Your phone will restart in Safe Mode (third-party
+        adware is disabled in Safe Mode).
+     4. Go to Settings -> Apps -> Uninstall the suspicious app.
+     5. Restart your phone normally to exit Safe Mode.
+
+------------------------------------------------------------------------
+PART 3: QUICK CHECKLIST WITH ADGUARDIA DETECTOR
+------------------------------------------------------------------------
+If you installed AdGuardia Detector:
+1. Open "Permissions" tab -> Grant "Usage Access" so it can log which
+   app jumped to the screen when a pop-up ad appeared.
+2. Check "Threat Scan" tab -> Filter by "High & Medium" or "Hidden".
+3. Tap any flagged app -> Tap "Uninstall" (or use the built-in
+   "Open Device Admin Settings" / "Block Pop-up Overlay" buttons).
+========================================================================
