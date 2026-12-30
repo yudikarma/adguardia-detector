@@ -360,7 +360,7 @@ private fun SummaryCard(
                 color = MaterialTheme.colorScheme.onPrimaryContainer
             )
             Text(
-                text = "$totalCount user apps analyzed locally on your phone",
+                text = "$totalCount user apps scanned (system & brand services whitelisted)",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
             )
@@ -956,6 +956,24 @@ private fun AppRemovalSheet(
         }
 
         HorizontalDivider()
+
+        app.malwareMatch?.let { match ->
+            Card(colors = CardDefaults.cardColors(containerColor = RiskHighContainer)) {
+                Column(modifier = Modifier.padding(12.dp)) {
+                    Text(
+                        text = "Global Malware / Adware Match: ${match.family}",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = RiskHighColor
+                    )
+                    Text(
+                        text = "${match.category} — ${match.description} (${match.reference})",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFF4A1010)
+                    )
+                }
+            }
+        }
 
         if (app.isDeviceAdmin) {
             Card(colors = CardDefaults.cardColors(containerColor = RiskHighContainer)) {

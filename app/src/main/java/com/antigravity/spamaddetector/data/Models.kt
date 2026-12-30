@@ -10,6 +10,7 @@ enum class RiskLevel(val label: String, val priority: Int) {
 }
 
 enum class SignalCategory {
+    MALWARE_DB,
     OVERLAY,
     HIDDEN_APP,
     SIDELOADED,
@@ -42,6 +43,7 @@ data class ScannedApp(
     val riskSignals: List<RiskSignal>,
     val firstInstallTimeMs: Long,
     val lastUpdateTimeMs: Long,
+    val malwareMatch: MalwareMatch? = null,
     val icon: Drawable? = null
 )
 

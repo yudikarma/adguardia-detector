@@ -77,9 +77,15 @@ class AppScannerRepository(private val context: Context) {
                 val appInfo = pkgInfo.applicationInfo ?: return@mapNotNull null
                 if (pkgInfo.packageName == context.packageName) return@mapNotNull null
 
-                val isSystem = (appInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0 &&
-                    (appInfo.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0
-                if (isSystem && !includeSystemApps) return@mapNotNull null
+                val hasSystemFlag = (appInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0
+                val hasUpdatedSystemFlag = (appInfo.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
+                val isSystemOrBrandWhitelisted = KnownMalwareDatabase.isWhitelistedSystemOrBrandApp(
+                    packageName = pkgInfo.packageName,
+                    hasSystemFlag = hasSystemFlag,
+                    hasUpdatedSystemFlag = hasUpdatedSystemFlag,
+                    sourceDir = appInfo.sourceDir
+                )
+                if (isSystemOrBrandWhitelisted && !includeSystemApps) return@mapNotNull null
 
                 val appName = runCatching {
                     appInfo.loadLabel(pm).toString()
@@ -104,7 +110,7 @@ class AppScannerRepository(private val context: Context) {
                 val analysis = AdwareHeuristicEngine.analyze(
                     AdwareHeuristicEngine.AppAnalysisInput(
                         packageName = pkgInfo.packageName,
-                        isSystemApp = isSystem,
+                        isSystemApp = isSystemOrBrandWhitelisted,
                         hasLauncherIcon = hasLauncher,
                         installerPackage = installer,
                         isDeviceAdmin = isAdmin,
@@ -118,7 +124,7 @@ class AppScannerRepository(private val context: Context) {
                     packageName = pkgInfo.packageName,
                     appName = appName,
                     versionName = pkgInfo.versionName ?: "Unknown",
-                    isSystemApp = isSystem,
+                    isSystemApp = isSystemOrBrandWhitelisted,
                     hasLauncherIcon = hasLauncher,
                     installerPackage = installer,
                     isSideloaded = analysis.isSideloaded,
@@ -130,6 +136,7 @@ class AppScannerRepository(private val context: Context) {
                     riskSignals = analysis.signals,
                     firstInstallTimeMs = pkgInfo.firstInstallTime,
                     lastUpdateTimeMs = pkgInfo.lastUpdateTime,
+                    malwareMatch = analysis.malwareMatch,
                     icon = icon
                 )
             }.sortedWith(
@@ -235,7 +242,10 @@ class AppScannerRepository(private val context: Context) {
     private fun getInstallerPackage(packageName: String): String? {
         return runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                pm.getInstallSourceInfo(packageName).initiatingPackageName
+                val info = pm.getInstallSourceInfo(packageName)
+                info.initiatingPackageName
+                    ?: info.installingPackageName
+                    ?: info.originatingPackageName
             } else {
                 @Suppress("DEPRECATION")
                 pm.getInstallerPackageName(packageName)

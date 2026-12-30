@@ -17,8 +17,8 @@ import kotlinx.coroutines.launch
 enum class AppFilter(val label: String) {
     ALL("All"),
     RISKY("High & Medium"),
+    SIDELOADED("Unknown Source"),
     HIDDEN("Hidden"),
-    SIDELOADED("Sideloaded"),
     OVERLAY("Overlay")
 }
 

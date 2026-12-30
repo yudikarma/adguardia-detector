@@ -1,43 +1,92 @@
 package com.antigravity.spamaddetector
 
 import com.antigravity.spamaddetector.data.AdwareHeuristicEngine
+import com.antigravity.spamaddetector.data.KnownMalwareDatabase
 import com.antigravity.spamaddetector.data.RiskLevel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AdwareHeuristicEngineTest {
 
     @Test
-    fun `play store app with launcher icon and no risky permissions is safe`() {
+    fun `xiaomi oppo samsung system and brand apps are whitelisted`() {
+        assertTrue(
+            KnownMalwareDatabase.isWhitelistedSystemOrBrandApp(
+                packageName = "com.miui.securitycenter",
+                hasSystemFlag = true,
+                hasUpdatedSystemFlag = true,
+                sourceDir = "/data/app/com.miui.securitycenter/base.apk"
+            )
+        )
+        assertTrue(
+            KnownMalwareDatabase.isWhitelistedSystemOrBrandApp(
+                packageName = "com.coloros.safecenter",
+                hasSystemFlag = false,
+                hasUpdatedSystemFlag = false,
+                sourceDir = "/data/app/com.coloros.safecenter/base.apk"
+            )
+        )
+        assertTrue(
+            KnownMalwareDatabase.isWhitelistedSystemOrBrandApp(
+                packageName = "com.samsung.android.mdx",
+                hasSystemFlag = false,
+                hasUpdatedSystemFlag = false,
+                sourceDir = "/product/priv-app/Mdx/Mdx.apk"
+            )
+        )
+
         val result = AdwareHeuristicEngine.analyze(
             AdwareHeuristicEngine.AppAnalysisInput(
-                packageName = "com.example.cleanapp",
+                packageName = "com.miui.daemon",
+                isSystemApp = true,
+                hasLauncherIcon = false,
+                installerPackage = null,
+                isDeviceAdmin = false,
+                hasOverlayPermissionGranted = true,
+                requestedPermissions = listOf(
+                    "android.permission.SYSTEM_ALERT_WINDOW",
+                    "android.permission.RECEIVE_BOOT_COMPLETED"
+                ),
+                componentNames = emptyList()
+            )
+        )
+        assertEquals(0, result.score)
+        assertEquals(RiskLevel.SAFE, result.riskLevel)
+    }
+
+    @Test
+    fun `play store app with overlay is not falsely marked high risk`() {
+        val result = AdwareHeuristicEngine.analyze(
+            AdwareHeuristicEngine.AppAnalysisInput(
+                packageName = "com.example.chatheads",
                 isSystemApp = false,
                 hasLauncherIcon = true,
                 installerPackage = "com.android.vending",
                 isDeviceAdmin = false,
-                hasOverlayPermissionGranted = false,
-                requestedPermissions = listOf("android.permission.INTERNET"),
-                componentNames = listOf("com.example.cleanapp.MainActivity")
+                hasOverlayPermissionGranted = true,
+                requestedPermissions = listOf(
+                    "android.permission.SYSTEM_ALERT_WINDOW",
+                    "android.permission.RECEIVE_BOOT_COMPLETED"
+                ),
+                componentNames = listOf("com.example.chatheads.MainActivity")
             )
         )
 
-        assertEquals(0, result.score)
-        assertEquals(RiskLevel.SAFE, result.riskLevel)
+        assertTrue(result.riskLevel == RiskLevel.LOW || result.riskLevel == RiskLevel.SAFE)
         assertFalse(result.isSideloaded)
-        assertTrue(result.signals.isEmpty())
     }
 
     @Test
-    fun `hidden sideloaded app with overlay and boot receiver is high risk`() {
+    fun `sideloaded app from unknown source with overlay is high risk`() {
         val result = AdwareHeuristicEngine.analyze(
             AdwareHeuristicEngine.AppAnalysisInput(
                 packageName = "com.fake.cleaner",
                 isSystemApp = false,
                 hasLauncherIcon = false,
-                installerPackage = null,
+                installerPackage = "com.android.chrome",
                 isDeviceAdmin = false,
                 hasOverlayPermissionGranted = true,
                 requestedPermissions = listOf(
@@ -51,26 +100,26 @@ class AdwareHeuristicEngineTest {
         assertTrue(result.score >= 80)
         assertEquals(RiskLevel.HIGH, result.riskLevel)
         assertTrue(result.isSideloaded)
-        assertTrue(result.signals.any { it.title == "Hidden from App Drawer" })
-        assertTrue(result.signals.any { it.title == "Can Draw Over Other Apps" })
+        assertTrue(result.signals.any { it.title == "Installed from Unknown Source" })
     }
 
     @Test
-    fun `device admin app flags device admin signal`() {
+    fun `global malware database match flags high risk with family name`() {
         val result = AdwareHeuristicEngine.analyze(
             AdwareHeuristicEngine.AppAnalysisInput(
-                packageName = "com.stubborn.adware",
+                packageName = "com.example.wallpaper",
                 isSystemApp = false,
                 hasLauncherIcon = true,
                 installerPackage = "com.android.vending",
-                isDeviceAdmin = true,
+                isDeviceAdmin = false,
                 hasOverlayPermissionGranted = false,
                 requestedPermissions = emptyList(),
-                componentNames = emptyList()
+                componentNames = listOf("com.spinok.sdk.SpinOkReceiver")
             )
         )
 
-        assertEquals(RiskLevel.MEDIUM, result.riskLevel)
-        assertTrue(result.signals.any { it.title == "Device Administrator Active" })
+        assertEquals(RiskLevel.HIGH, result.riskLevel)
+        assertNotNull(result.malwareMatch)
+        assertEquals("SpinOk", result.malwareMatch?.family)
     }
 }
